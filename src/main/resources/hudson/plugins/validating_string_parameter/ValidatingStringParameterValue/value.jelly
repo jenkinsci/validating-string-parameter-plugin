@@ -27,8 +27,15 @@ THE SOFTWARE.
 	<j:set var="escapeEntryTitleAndDescription" value="false"/>
 	
 	<f:entry title="${h.xmlEscape(it.name)}" description="${it.formattedDescription}">
-            <div tooltip="Regular expression = ${h.xmlEscape(it.regex)}">
-                <f:textbox name="value" value="${it.value}" readonly="true" />
-            </div>
+            <j:choose>
+                <j:when test="${it.regex != null}">
+                    <div tooltip="Regular expression = ${h.xmlEscape(it.regex)}">
+                        <f:textbox name="value" value="${it.value}" readonly="true" />
+                    </div>
+                </j:when>
+                <j:otherwise>
+                    <f:textbox name="value" value="${it.value}" readonly="true" />
+                </j:otherwise>
+            </j:choose>
 	</f:entry>
 </j:jelly>
